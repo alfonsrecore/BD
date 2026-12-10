@@ -58,7 +58,7 @@ CREATE TABLE Compra
 (
     codART tinyint not null foreign key references Articulos(codART),
     dni varchar(9) not null foreign key references Cliente(dni),
-    fechaCOMPRA date not null check(month(fechaCOMPRA) not between 7 and 9), --R4
+    fechaCOMPRA date not null check(datepart() not between 7 and 9), --R4
     nUnidades int not null,
     primary key(codART, dni)
 )
@@ -69,5 +69,5 @@ CREATE TABLE Articulos
     precio numeric(5, 2) not null, -- precio puede ser gratuito
     descuento numeric(3, 2) check(descuento >= 0 and descuento <= 1) , --Descuento 100% para gratis/ 20 * 0,3= 30%
     nombre varchar(100) not null check(right(nombre, 1) in ('a','e','i','o','u','A','E','I','O','U')), --R5
-    tipo varchar(100) not null check(tipo like 'A-C') --R3
+    tipo varchar(1) not null check(lower(tipo) in ('a','b','c') --R3
 )
