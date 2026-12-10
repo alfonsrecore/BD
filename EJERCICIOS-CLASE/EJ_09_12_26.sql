@@ -66,8 +66,8 @@ CREATE TABLE Compra
 CREATE TABLE Articulos
 (
     codART tinyint not null primary key,
-    precio decimal(5, 2) not null, --R1
-    descuento tinyint check(descuento <= 100),
-    nombre varchar(100) not null check(left('nombre', 1) like ('a','e','i','o','u')), --R5
+    precio numeric(5, 2) not null, -- precio puede ser gratuito
+    descuento numeric(3, 2) check(descuento >= 0 and descuento <= 1) , --Descuento 100% para gratis/ 20 * 0,3= 30%
+    nombre varchar(100) not null check(right(nombre, 1) in ('a','e','i','o','u','A','E','I','O','U')), --R5
     tipo varchar(100) not null check(tipo like 'A-C') --R3
 )

@@ -5,13 +5,13 @@ una expresión de caracteres con datos de caracteres en minúsculas convertidos 
 LOWER ( character_expression ), Devuelve una expresión de caracteres después de convertir
 en minúsculas los datos de caracteres en mayúsculas.
 
-RIGHT ( character_expression , integer_expression ), Devuelve la parte derecha de una cadena
+RIGHT ( cadena , numero ), Devuelve la parte derecha de una cadena
 de caracteres con el número de caracteres especificado.
     Ejemplo
     {
     SELECT RIGHT('abcdefg', 2);
     -------
-    fg
+    fg // gf
     }
 
 LEN ( string_expression ), Devuelve el número de caracteres de la expresión de cadena especificada,
@@ -74,3 +74,5 @@ MONTH ( date ), Devuelve un entero que representa la parte del mes de la fecha d
 
     SELECT MONTH('2026-12-04') AS Mes;
     -- Resultado: 12
+
+    BETWEEN --- NUMNERO9S ENTEROS SOLO
