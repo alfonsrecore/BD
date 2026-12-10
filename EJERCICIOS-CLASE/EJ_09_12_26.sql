@@ -1,0 +1,73 @@
+/********************************************************************************/
+/*					ZONA DE COMPROBACIONES PREVIAS								*/
+/********************************************************************************/
+------------------------------------------------------------
+-- Comprobamos si una base de datos existe antes de crearla
+------------------------------------------------------------
+GO
+USE master;
+
+GO
+IF EXISTS(SELECT * FROM sys.databases WHERE (name='TIENDA'))
+BEGIN
+   DROP DATABASE TIENDA;
+END
+GO
+
+IF NOT EXISTS(SELECT * FROM sys.databases WHERE (name='TIENDA'))
+BEGIN
+	CREATE DATABASE TIENDA;
+END
+GO
+
+----------------------------------------------------------------
+----------------------------------------------------------------
+-- Ponemos en uso la base de datos y borramos tablas existentes
+-- que pudieran llamarse como las obtenidas en el diseño
+----------------------------------------------------------------
+USE TIENDA;
+GO
+
+IF OBJECT_ID('Cliente') IS NOT NULL
+BEGIN
+	DROP TABLE Cliente;
+END;
+
+IF OBJECT_ID('Compra') IS NOT NULL
+BEGIN
+	DROP TABLE Compra;
+END;
+
+if OBJECT_ID('Articulos') is not null
+BEGIN
+    drop table Articulos;
+end;
+
+/********************************************************************************/
+/*						ZONA DE CREACION Y MODIFICACION DE TABLAS				*/
+/********************************************************************************/
+
+CREATE TABLE Cliente
+(
+    dni varchar(9) not null primary key,
+    nombre varchar(30) not null,
+    fechaNAC date not null check(datediff(year, fechaNAC, getdate()) >= 18) --R6
+)
+
+CREATE TABLE Compra
+(
+    codART tinyint not null foreign key references Articulos(codART),
+    dni varchar(9) not null foreign key references Cliente(dni),
+    fechaCOMPRA date not null check(month(fechaCOMPRA) not between 7 and 9), --R4
+    nUnidades int not null,
+    primary key(codART, dni)
+)
+
+CREATE TABLE Articulos
+(
+    codART tinyint not null primary key,
+    precio decimal(5, 2) not null, --R1
+    descuento tinyint check(descuento <= 100),
+    nombre varchar(100) not null check(left('nombre', 1) like ('a','e','i','o','u')), --R5
+    tipo varchar(100) not null check(tipo like 'A-C') --R3
+)
