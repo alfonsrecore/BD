@@ -17,3 +17,7 @@ Rewstricciones a y b:
 --b Una sala solo puede ser usada en días pares
 --b Un recurso puede ser de los tipos indicados pero no puede ser de tipo REVISTA
 --b El descuento en el abono de un usuario no puede ser inferior al 5,5% del precio de su cuota.
+Usuario (dni, nombre, apellido, precioCuota, descuento)
+Recurso (codR, fechaA, tipo)
+Usa (dni, codR, fechaUso, horas, CodigoS)
+SalaVisualizar (codigoS, Nombre, m2)
