@@ -1,4 +1,4 @@
-/*DE CADENAS*/
+ /*DE CADENAS*/
 UPPER ( character_expression ), Devuelve
 una expresión de caracteres con datos de caracteres en minúsculas convertidos a mayúsculas.
 
