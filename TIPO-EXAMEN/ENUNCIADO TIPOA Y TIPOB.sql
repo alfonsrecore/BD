@@ -3,9 +3,9 @@ Estudiante(|dni| PK, nombr, beca, apellido)
 Materia(-|codigoM| PK-, nombre, dificultad, precio, creditos, precioCreditos)
 Estudia(-|dni, codigoM| PK-, nConvocatorias, nota)
 
-D(beca)= {'s', 'SI, 'n', 'NO'}
-d(nConvocatorias) = {1 a 4}
-D(difucultad) = {F |(acil)|, M |(edio)| , D |(ificil)|}
+--D(beca)= {'s', 'SI, 'n', 'NO'}
+--d(nConvocatorias) = {1 a 4}
+--D(difucultad) = {F |(acil)|, M |(edio)| , D |(ificil)|}
 
 Rewstricciones a y b:
 --a El nombre de un estudiante tiene que empezar por la misma letra por la que termina su apellido.

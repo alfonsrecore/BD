@@ -76,7 +76,7 @@ create table Usa
 (
     dni varchar(9) not null,
     codR tinyint not null,
-    fechaUSO date not null check(DAY(fechaUSO) = (DAY(fechaUSO) / 2) * 2)), --DAY devuelve int sin decimales por lo que la condicion solo se cumpliria en numero pares.
+    fechaUSO date not null CHECK(DAY(fechaUSO) = (DAY(fechaUSO) / 2) * 2)), --DAY devuelve int sin decimales por lo que la condicion solo se cumpliria en numero pares.
     horas numeric(3, 2) check((horas >= 1) and (horas <= 3)),
     codigoS tinyint,
     primary key(dni, codR)
