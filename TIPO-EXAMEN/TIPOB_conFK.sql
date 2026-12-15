@@ -62,31 +62,33 @@ create table Usuario
     precioCuota numeric(5, 2) not null check(precioCuota > 0),
     descuento numeric(4, 3) not null check( descuento >= 0 ),
     check(descuento >= (precioCuota * 0.055)) --R4 (Descuento superior al 5,5% de la cuota)
-)
+);
 
 create table Recurso
 (
     codR tinyint not null primary key check(codR > 0),
     fechaAdq date not null check(fechaAdq <= getdate()),
     tipo varchar(100) not null check(tipo in ('cd', 'publicación', 'peliculas')) --R3
-)
+);
 
 create table SalaVisualizar
 (
     codigoS tinyint not null primary key,
     nombre varchar(100) not null,
     m2 numeric(4, 2) check((m2 >= 10) and (m2 <= 20))
-)
+);
 
 create table Usa
 (
-    dni varchar(9) not null foreign key references Usuario(dni),
+    dni varchar(9) not null foreign key references Usuario(dni) on delete cascade on update cascade,
    -- check((len(dni) = 9) and ( Lower(right(dni, 1)) between 'a' and 'z')),
-    codR tinyint not null foreign key references Recurso(codR),
+    codR tinyint not null foreign key references Recurso(codR) on delete cascade on update cascade,
     fechaUSO date not null check((fechaUSO = getdate()) and (day(fechaUSO) % 2 = 0) ), --R2
     horas numeric(3, 2) check((horas >= 1) and (horas <= 3)),
-    codigoS tinyint not null foreign key references SalaVisualizar(codigoS),
-
-    primary key(dni, codR)
+    codigoS tinyint not null foreign key references SalaVisualizar(codigoS) on delete cascade on update cascade,
+--FOREING KEY SE PUEDE USAR EN TABLA O EN COLUMNA Y SE EXPRESA QUE ATB FUNCIONAN COMO TAL:
+--ESCRIBIR LO QUE PASA EN BORRADO/ACTUALIZADO
+FOREIGN KEY
+primary key(dni, codR)
 
 )
