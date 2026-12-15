@@ -70,5 +70,5 @@ CREATE TABLE Compra
     fechaV date not null check(fechaV = getdate()),
     fechaDEV date not null,
     check(DATEDIFF(day, fechaV, fechaDEV) between 0 and 7),
-    check(MONTH()
+    check(MONTH(fechaDEV) = MONTH(fechaV))
 )
