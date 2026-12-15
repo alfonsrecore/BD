@@ -8,15 +8,15 @@ GO
 USE master;
 
 GO
-IF EXISTS(SELECT * FROM sys.databases WHERE (name='TIENDA2'))
+IF EXISTS(SELECT * FROM sys.databases WHERE (name='TIENDA'))
 BEGIN
-   DROP DATABASE TIENDA2;
+   DROP DATABASE TIENDA;
 END
 GO
 
-IF NOT EXISTS(SELECT * FROM sys.databases WHERE (name='TIENDA2'))
+IF NOT EXISTS(SELECT * FROM sys.databases WHERE (name='TIENDA'))
 BEGIN
-	CREATE DATABASE TIENDA2;
+	CREATE DATABASE TIENDA;
 END
 GO
 
@@ -25,22 +25,22 @@ GO
 -- Ponemos en uso la base de datos y borramos tablas existentes
 -- que pudieran llamarse como las obtenidas en el diseño
 ----------------------------------------------------------------
-USE TIENDA2;
+USE ;
 GO
-
-IF OBJECT_ID('Cliente') IS NOT NULL
-BEGIN
-	DROP TABLE Cliente;
-END;
 
 IF OBJECT_ID('Compra') IS NOT NULL
 BEGIN
 	DROP TABLE Compra;
 END;
 
-if OBJECT_ID('Articulos') is not null
+IF OBJECT_ID('Cliente') IS NOT NULL
 BEGIN
-    drop table Articulos;
+	DROP TABLE Cliente ;
+END;
+
+if OBJECT_ID('Articulo') is not null
+BEGIN
+    drop table Articulo;
 end;
 
 /********************************************************************************/
@@ -49,25 +49,26 @@ end;
 
 CREATE TABLE Cliente
 (
-    dni varchar(9) not null primary key,
+    ID varchar(8) not null primary key check(LEN(ID) = 8),
     nombre varchar(30) not null,
-    fechaNAC date not null check(datediff(year, fechaNAC, getdate()) >= 18) --R6
+    fechaNAC date not null check((fechaNAC < getdate()) and (YEAR(fechaNAC) <> 1980))
+)
+
+CREATE TABLE Articulo
+(
+    codA tinyint not null primary key,
+    precio numeric(5,2) not null default 50.00 check((precio >= 0) and (precio <= 200.00)),
+    IVA tinyint not null check(IVA >= 0),
+    descuento numeric(4,3) not null check((descuento >= 0) and (descuento <= 1)),
+    nombre varchar(20) not null
 )
 
 CREATE TABLE Compra
 (
-    codART tinyint not null foreign key references Articulos(codART),
-    dni varchar(9) not null foreign key references Cliente(dni),
-    fechaCOMPRA date not null check(datepart() not between 7 and 9), --R4
-    nUnidades int not null,
-    primary key(codART, dni)
-)
-
-CREATE TABLE Articulos
-(
-    codART tinyint not null primary key,
-    precio numeric(5, 2) not null, -- precio puede ser gratuito
-    descuento numeric(3, 2) check(descuento >= 0 and descuento <= 1) , --Descuento 100% para gratis/ 20 * 0,3= 30%
-    nombre varchar(100) not null check(right(nombre, 1) in ('a','e','i','o','u','A','E','I','O','U')), --R5
-    tipo varchar(1) not null check(lower(tipo) in ('a','b','c') --R3
+    codA tinyint not null foreign key references Articulo(codA),
+    ID varchar(8) not null foreign key references Cliente(ID),
+    fechaV date not null check(fechaV = getdate()),
+    fechaDEV date not null,
+    check(DATEDIFF(day, fechaV, fechaDEV) between 0 and 7),
+    check(MONTH()
 )
