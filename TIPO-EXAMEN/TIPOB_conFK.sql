@@ -56,8 +56,8 @@ end;
 
 create table Usuario
 (
-    dni varchar(9) not null primary key check(dni = ( len(dni) = 9) and ( ASCII(right(dni, 1)) between 65 and 90)),
-    nombre varchar(100) not null check( nombre = upper(nombre)), -- nombre = .. uso del operador de asignacion
+    dni varchar(9) not null primary key check((len(dni) = 9) and (Lower(right(dni, 1)) between 'a' and 'z')),
+    nombre varchar(100) not null check(nombre = upper(nombre)), -- nombre = .. uso del operador de asignacion
     apellido varchar (100) not null,
     precioCuota numeric(5, 2) not null check(precioCuota > 0),
     descuento numeric(4, 3) not null check( descuento >= 0 ),
@@ -66,7 +66,7 @@ create table Usuario
 
 create table Recurso
 (
-    codR tinyint not null primary key,
+    codR tinyint not null primary key check(codR > 0),
     fechaAdq date not null check(fechaAdq <= getdate()),
     tipo varchar(100) not null check(tipo in ('cd', 'publicación', 'peliculas')) --R3
 )
@@ -80,8 +80,8 @@ create table SalaVisualizar
 
 create table Usa
 (
-    dni varchar(9) not null foreign key references Usuario(dni)
-    check((len(dni) = 9) and ( ASCII(right(dni, 1)) between 65 and 90)),
+    dni varchar(9) not null foreign key references Usuario(dni),
+   -- check((len(dni) = 9) and ( Lower(right(dni, 1)) between 'a' and 'z')),
     codR tinyint not null foreign key references Recurso(codR),
     fechaUSO date not null check((fechaUSO = getdate()) and (day(fechaUSO) % 2 = 0) ), --R2
     horas numeric(3, 2) check((horas >= 1) and (horas <= 3)),
