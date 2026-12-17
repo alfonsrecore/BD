@@ -25,7 +25,7 @@ GO
 -- Ponemos en uso la base de datos y borramos tablas existentes
 -- que pudieran llamarse como las obtenidas en el diseño
 ----------------------------------------------------------------
-USE ;
+USE master;
 GO
 
 IF OBJECT_ID('Compra') IS NOT NULL
@@ -72,5 +72,6 @@ CREATE TABLE Compra
     fechaV date not null check(fechaV = getdate()),
     fechaDEV date not null,
     check(DATEDIFF(day, fechaV, fechaDEV) between 0 and 7), --R2
-    check(MONTH(fechaDEV) = MONTH(fechaV)) --R4
+    check(MONTH(fechaDEV) = MONTH(fechaV)), --R4
+    primary key(codA, ID)
 )
