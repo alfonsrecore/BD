@@ -25,7 +25,7 @@ GO
 -- Ponemos en uso la base de datos y borramos tablas existentes
 -- que pudieran llamarse como las obtenidas en el diseño
 ----------------------------------------------------------------
-USE master;
+USE TIENDA;
 GO
 
 IF OBJECT_ID('Compra') IS NOT NULL
@@ -59,7 +59,7 @@ CREATE TABLE Articulo
     codA tinyint not null primary key,
     precio numeric(5,2) not null default 50.00 check((precio >= 0) and (precio <= 200.00)), --R3
     IVA tinyint not null check(IVA >= 0),
-    descuento numeric(4,3) not null check((descuento >= 0) and (descuento <= 1)),
+    descuento numeric(4,3) not null check((descuento >= 0) and (descuento <= 1)), --Guardado como % para * ya
     nombre varchar(20) not null,
     check(precio * descuento <= 200.00)
 
