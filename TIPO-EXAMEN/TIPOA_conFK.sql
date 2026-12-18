@@ -72,7 +72,7 @@ create table Materia
     precio numeric(5, 2) not null check((precio > 0)),
     creditos tinyint(2) not null check(creditos > 0),
     precioCreditos numeric(5, 2) check(precioCreditos > 0),
-    check(precio < (0.175 * precioCreditos)) 
+    check(precio < (0.175 * precioCreditos))
 )
 
 create table Estudia
@@ -81,8 +81,7 @@ create table Estudia
     codigoM tinyint not null foreign key references Materia(codigoM) check(codigoM > 0),
     nConvocatoria tinyint(1) not null default 4 check(nConvocatoria between 1 and 4),
     nota tinyint(2) null check(nota between 1 and 10),
-    aprobado varchar(2) null check(lower(aprobado) in 'aprobado', 'no aprobado')
-    check((nota > 5) and (nConvocatorias < 4) then aprobado = 'Aprobado')
+    aprobado varchar(2) null check(lower(aprobado) in 'aprobado', 'no aprobado'),
+    check((nota > 5) and (nConvocatorias < 4) then aprobado = 'Aprobado'),
     primary key(dni, codigoM)
 )
-

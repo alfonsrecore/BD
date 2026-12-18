@@ -80,7 +80,7 @@ create table SalaVisualizar
 
 create table Usa
 (
-    dni varchar(9) not null foreign key references Usuario(dni) on delete cascade on update cascade,
+    dni varchar(9) not null foreign key references Usuario(dni) on delete cascade on update cascade, --NO HACE FALTA FOREING KEY SOLO REFERENCES
    -- check((len(dni) = 9) and ( Lower(right(dni, 1)) between 'a' and 'z')),
     codR tinyint not null foreign key references Recurso(codR) on delete cascade on update cascade,
     fechaUSO date not null check((fechaUSO = getdate()) and (day(fechaUSO) % 2 = 0) ), --R2
